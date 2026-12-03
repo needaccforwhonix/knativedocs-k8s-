@@ -2,7 +2,7 @@
 
 **Author: Matthias Weßendorf, Senior Principal Software Engineer @ Red Hat**
 
-Knative Serving supports multiple protocols for running serverless workloads, such as `HTTP`, `HTTP/2`, `gRPC` or `WebSocket`. The [WebSocket protocol](https://datatracker.ietf.org/doc/html/rfc6455) allows a full-duplex communication over one single TCP connection between client applications and servers. The WebSocket protocol starts as an HTTP "Upgrade" request and then switchs the connection from HTTP over to the WebSocket protocol, allowing real-time and bidirectional communication between the peers. In this article we show how to build a scalable WebSocket server with Knative.
+Knative Serving supports multiple protocols for running serverless workloads, such as `HTTP`, `HTTP/2`, `gRPC` or `WebSocket`. The [WebSocket protocol](https://datatracker.ietf.org/doc/html/rfc6455) allows a full-duplex communication over one single TCP connection between client applications and servers. The WebSocket protocol starts as an HTTP "Upgrade" request and then switches the connection from HTTP over to the WebSocket protocol, allowing real-time and bidirectional communication between the peers. In this article we show how to build a scalable WebSocket server with Knative.
 
 !!! note
 
@@ -152,12 +152,12 @@ kubectl run --rm -i --tty wscat --image=monotykamary/wscat --restart=Never -- -c
 
 Afterward you can chat with the WebSocket server like:
 
-```bash
-```If you don't see a command prompt, try pressing enter.
-```connected (press CTRL+C to quit)
-```> Hello
-```< Hello
-```>
+```text
+If you don't see a command prompt, try pressing enter.
+connected (press CTRL+C to quit)
+> Hello
+< Hello
+>
 ```
 
 The above is scaling to exactly one pod, since only one client was connected. Since Knative Serving allows you a dynamic scaling, a certain number of concurrent connections lead to a number of pods.

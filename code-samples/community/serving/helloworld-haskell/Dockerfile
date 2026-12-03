@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # GHCup-recommended / Stackage LTS compiler; pin the multi-architecture image.
-FROM haskell:9.12.2-slim-bookworm@sha256:c83dcb092fff03ab85a6febf903f7ac378983ddadda53bb6da31ea74d70546f4 AS builder
+FROM haskell:9.14.1-slim-bookworm@sha256:c81e5b148480cd1b72da75b948d49e513787b6f5f768de981a9ef81f82f55e17 AS builder
 ENV CABAL_DIR=/root/.cabal
 WORKDIR /src
 COPY helloworld-haskell.cabal cabal.project cabal.project.freeze LICENSE ./
@@ -16,7 +16,7 @@ RUN --mount=type=cache,id=docs-audit-community-helloworld-haskell-cabal,target=/
     && ldd /out/helloworld-haskell-exe
 
 # Same Debian ABI, without GHC/Cabal or build dependencies in the final image.
-FROM debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libgmp10 zlib1g \
     && rm -rf /var/lib/apt/lists/*
